@@ -8,7 +8,7 @@
   <div class="border-b border-slate-800 pb-6">
     <div class="flex items-center gap-2 mb-2">
       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Journalistic Integrity &amp; Standards</span>
-      <span class="text-xs text-slate-500">Last updated: October 2, 2026</span>
+      <span class="text-xs text-slate-500">Last updated: December 19, 2026</span>
     </div>
     <h1 class="text-3xl sm:text-4xl font-serif font-extrabold text-white">Editorial &amp; Fact-Checking Policy</h1>
     <p class="text-xs sm:text-sm text-slate-400 mt-2">How we source, check and correct what we publish.</p>
@@ -85,7 +85,7 @@
       <h2 class="text-lg sm:text-xl font-serif font-bold text-white flex items-center gap-2">
         <i data-lucide="users" class="w-5 h-5 text-emerald-400"></i> 4. How We Produce Articles &amp; Accountability
       </h2>
-      <p>OmniWire Media is a small, independent publication. Articles are researched and drafted with AI assistance and reviewed by the editorial desk before publication; daily price pages are updated from official notifications and national sources. Final responsibility for accuracy rests with the OmniWire Editorial Desk.</p>
+      <p>OmniWire Media is an independent publication owned and operated by Ikram. Articles may be researched and drafted with AI assistance and are reviewed against their cited sources before publication; daily price pages are updated from official notifications and public sources. Final accountability rests with the OmniWire Media Editorial Team (see our <a href="<?= $basePrefix ?>/corrections" class="text-emerald-400 hover:underline">Corrections Policy</a> and <a href="<?= $basePrefix ?>/disclaimer" class="text-emerald-400 hover:underline">Disclaimer</a>).</p>
     </section>
 
     <!-- Section 5 -->

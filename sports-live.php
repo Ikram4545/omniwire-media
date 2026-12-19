@@ -79,7 +79,7 @@ $pageDesc = "Interactive match simulation, scorecard prototype, and sports cente
         <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
           <div>
             <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Tri-Series ODI &bull; 1st Match</span>
-            <h1 class="text-xl sm:text-2xl font-black text-white mt-1">Pakistan vs South Africa</h1>
+            <h1 class="text-xl sm:text-2xl font-black text-white mt-1">Pakistan vs South Africa <span class="text-amber-400 text-sm font-bold">(Demo Simulation)</span></h1>
             <p class="text-xs text-slate-400">Gaddafi Stadium, Lahore &bull; Day/Night ODI</p>
           </div>
           <div class="text-right">

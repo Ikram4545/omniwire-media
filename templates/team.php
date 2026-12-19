@@ -8,7 +8,7 @@
   <div class="border-b border-slate-800 pb-6">
     <div class="flex items-center gap-2 mb-2">
       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Newsroom Leadership</span>
-      <span class="text-xs text-slate-500">Updated: October 2, 2026</span>
+      <span class="text-xs text-slate-500">Updated: December 19, 2026</span>
     </div>
     <h1 class="text-3xl sm:text-4xl font-serif font-extrabold text-white">Editorial Masthead &amp; Team</h1>
     <p class="text-xs sm:text-sm text-slate-400 mt-2">Who runs OmniWire Media, what the desk covers, and how to reach us.</p>
@@ -29,8 +29,8 @@
         <div class="space-y-2 text-center sm:text-left flex-1">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg font-bold text-white font-serif">OmniWire Editorial Desk</h3>
-              <p class="text-xs text-emerald-400 font-semibold">Editorial Desk</p>
+              <h3 class="text-lg font-bold text-white font-serif">Ikram — Owner &amp; Publisher</h3>
+              <p class="text-xs text-emerald-400 font-semibold">OmniWire Media Editorial Team</p>
             </div>
             <a href="<?= $basePrefix ?>/author/editorial-desk" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
               <span>View Full Author Profile</span>
@@ -38,7 +38,7 @@
             </a>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed">
-            OmniWire Media is an independent, desk-run publication based in Hyderabad, Pakistan. The editorial desk sets coverage direction across our six topics and holds final responsibility for the accuracy and sourcing of what we publish. Articles are researched and drafted with AI assistance and reviewed before publication.
+            OmniWire Media is an independent publication owned and operated by Ikram in Pakistan. We do not use invented contributor personas or fabricated credentials. Coverage direction, source verification, and corrections are managed directly by the OmniWire Media Editorial Team. Articles may be researched and drafted with AI assistance and are reviewed before publication.
           </p>
         </div>
       </div>
@@ -71,7 +71,7 @@
             <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
               <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-400"></i> Finance, Gold &amp; Crypto
             </h4>
-            <a href="<?= $basePrefix ?>/category/finance-crypto" class="text-[10px] text-amber-400 hover:underline">Coverage &rarr;</a>
+            <a href="<?= $basePrefix ?>/category/fintech-crypto" class="text-[10px] text-amber-400 hover:underline">Coverage &rarr;</a>
           </div>
           <p class="text-xs text-slate-400">Institutional capital flows, central-bank rate trajectories, sovereign debt walls, and blockchain liquidity.</p>
         </div>
@@ -82,7 +82,7 @@
             <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
               <i data-lucide="shield" class="w-3.5 h-3.5 text-cyan-400"></i> Cybersecurity &amp; Defense
             </h4>
-            <a href="<?= $basePrefix ?>/category/cybersecurity" class="text-[10px] text-cyan-400 hover:underline">Coverage &rarr;</a>
+            <a href="<?= $basePrefix ?>/category/enterprise-cyber" class="text-[10px] text-cyan-400 hover:underline">Coverage &rarr;</a>
           </div>
           <p class="text-xs text-slate-400">Critical infrastructure resilience, zero-trust network boundaries, cryptography, and vulnerability forensics.</p>
         </div>
@@ -104,7 +104,7 @@
             <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
               <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-rose-400"></i> Health &amp; Longevity
             </h4>
-            <a href="<?= $basePrefix ?>/category/health-wellness" class="text-[10px] text-rose-400 hover:underline">Coverage &rarr;</a>
+            <a href="<?= $basePrefix ?>/category/health-longevity" class="text-[10px] text-rose-400 hover:underline">Coverage &rarr;</a>
           </div>
           <p class="text-xs text-slate-400">Clinical biotechnology, cellular rejuvenation, metabolic optimization, and medical genomics.</p>
         </div>
@@ -115,7 +115,7 @@
             <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
               <i data-lucide="trophy" class="w-3.5 h-3.5 text-emerald-400"></i> World Sports &amp; Events
             </h4>
-            <a href="<?= $basePrefix ?>/category/sports" class="text-[10px] text-emerald-400 hover:underline">Coverage &rarr;</a>
+            <a href="<?= $basePrefix ?>/category/world-sports" class="text-[10px] text-emerald-400 hover:underline">Coverage &rarr;</a>
           </div>
           <p class="text-xs text-slate-400">International tournaments, strategic game management telemetries, and athletic governance.</p>
         </div>

@@ -3,6 +3,7 @@
 *.tar.gz
 temp_*
 backups_nov06/
+backups/
 scratch/
 news_portal.db
 *.db
