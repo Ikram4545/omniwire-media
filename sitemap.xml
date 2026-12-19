@@ -9,7 +9,9 @@
   <url><loc>https://omniwiremedia.com/about-us</loc><priority>0.70</priority></url>
   <url><loc>https://omniwiremedia.com/contact-us</loc><priority>0.70</priority></url>
   <url><loc>https://omniwiremedia.com/privacy-policy</loc><priority>0.70</priority></url>
-  <url><loc>https://omniwiremedia.com/terms</loc><priority>0.70</priority></url>
+  <url><loc>https://omniwiremedia.com/terms-of-service</loc><lastmod>2026-12-19</lastmod><priority>0.70</priority></url>
+<url><loc>https://omniwiremedia.com/disclaimer</loc><lastmod>2026-12-19</lastmod><priority>0.65</priority></url>
+<url><loc>https://omniwiremedia.com/corrections</loc><lastmod>2026-12-19</lastmod><priority>0.65</priority></url>
   <url><loc>https://omniwiremedia.com/editorial-policy</loc><priority>0.70</priority></url>
   <url><loc>https://omniwiremedia.com/team</loc><priority>0.70</priority></url>
   <url><loc>https://omniwiremedia.com/category/ai-tech</loc><lastmod>2026-11-09</lastmod><changefreq>hourly</changefreq><priority>0.90</priority></url>

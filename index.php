@@ -51,14 +51,14 @@ set_exception_handler(function($e) {
 
 // Request path parsing & base prefix detection
 $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
-$parsedPath = parse_url($requestUri, PHP_URL_PATH);
+$parsedPath = (string)(parse_url($requestUri, PHP_URL_PATH) ?? '/');
 
 $basePrefix = '';
 if (strpos($parsedPath, '/news') === 0) {
     $basePrefix = '/news';
     $parsedPath = substr($parsedPath, strlen('/news'));
 }
-$path = rtrim($parsedPath, '/');
+$path = rtrim((string)$parsedPath, '/');
 if (empty($path)) $path = '/';
 
 // Secure On-Demand Session Initialization (Strictly isolated to Admin or active users)
@@ -110,7 +110,7 @@ $shmCacheDir = (is_dir('/dev/shm') && is_writable('/dev/shm')) ? '/dev/shm/omniw
 if ($shmCacheDir !== $cacheDir && !is_dir($shmCacheDir)) {
     @mkdir($shmCacheDir, 0755, true);
 }
-$cacheVersion = 'v10';
+$cacheVersion = 'v11';
 $cacheTtlSeconds = 720; // 12-minute TTL (within 10-15 minute specification)
 
 function purgePageCache() {
@@ -454,7 +454,7 @@ $isPublicCacheRoute = (
         str_starts_with($path, '/article/') ||
         str_starts_with($path, '/category/') ||
         str_starts_with($path, '/author/') ||
-        in_array($path, ['/about', '/about-us', '/contact', '/contact-us', '/privacy-policy', '/privacy', '/terms', '/terms-of-service', '/write-for-us', '/editorial-policy', '/team'], true)
+        in_array($path, ['/about', '/about-us', '/contact', '/contact-us', '/privacy-policy', '/privacy', '/terms-of-service', '/disclaimer', '/corrections', '/write-for-us', '/editorial-policy', '/team'], true)
     )
 );
 
@@ -931,6 +931,7 @@ function fetchGoogleSearchConsoleMetrics(PDO $db): array {
     $saRaw = $siteSettings['gsc_service_account_json'] ?? '';
     if (empty($saRaw)) {
         $saFiles = [
+            dirname(__DIR__) . '/protected_backups/gsc_service_account.json',
             __DIR__ . '/gsc_service_account.json',
             dirname(__DIR__) . '/gsc_service_account.json',
             __DIR__ . '/backend/gsc_service_account.json'
@@ -2886,11 +2887,11 @@ function renderLayout($title, $description, $activeCat, $contentHtml, $extraHead
     
     $categories = [
         ['slug' => 'ai-tech', 'name' => 'AI & Future Tech', 'icon' => 'cpu', 'color' => 'text-cyan-500'],
-        ['slug' => 'finance-crypto', 'name' => 'Finance, Gold & Crypto', 'icon' => 'trending-up', 'color' => 'text-emerald-500'],
-        ['slug' => 'cybersecurity', 'name' => 'Cyber Security & Privacy', 'icon' => 'shield-check', 'color' => 'text-blue-500'],
+        ['slug' => 'fintech-crypto', 'name' => 'Finance, Gold & Crypto', 'icon' => 'trending-up', 'color' => 'text-emerald-500'],
+        ['slug' => 'enterprise-cyber', 'name' => 'Cyber Security & Privacy', 'icon' => 'shield-check', 'color' => 'text-blue-500'],
         ['slug' => 'digital-business', 'name' => 'Digital Business & Remote Work', 'icon' => 'briefcase', 'color' => 'text-purple-500'],
-        ['slug' => 'health-wellness', 'name' => 'Health & Longevity', 'icon' => 'heart-pulse', 'color' => 'text-rose-500'],
-        ['slug' => 'sports', 'name' => 'World Sports & Global Events', 'icon' => 'trophy', 'color' => 'text-amber-500']
+        ['slug' => 'health-longevity', 'name' => 'Health & Longevity', 'icon' => 'heart-pulse', 'color' => 'text-rose-500'],
+        ['slug' => 'world-sports', 'name' => 'World Sports & Global Events', 'icon' => 'trophy', 'color' => 'text-amber-500']
     ];
     
     $navLinksHtml = <<<HTML
@@ -2899,12 +2900,14 @@ function renderLayout($title, $description, $activeCat, $contentHtml, $extraHead
       <span>Mobiles & PTA</span>
       <span class="text-[9px] px-1 py-0.2 bg-amber-500 text-slate-950 font-black rounded uppercase">3D</span>
     </a>
-    <a href="{$basePrefix}/sports/live" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-      </span>
-      <span>Live Cricket</span>
+    <a href="https://tools.omniwiremedia.com/" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20">
+      <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+      <span>Free Tools</span>
+    </a>
+    <a href="{$basePrefix}/sports/live" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">
+      <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-500"></i>
+      <span>Cricket</span>
+      <span class="text-[9px] px-1 py-0.2 bg-slate-700 text-amber-300 font-bold rounded uppercase">Demo</span>
     </a>
 HTML;
 
@@ -2914,15 +2917,19 @@ HTML;
         <i data-lucide="smartphone" class="w-4 h-4 text-amber-500"></i>
         Mobiles Hub & PTA Tax
       </span>
-      <span class="text-[9px] px-1.5 py-0.5 bg-amber-500 text-slate-950 font-black rounded uppercase">3D Models</span>
+      <span class="text-[9px] px-1.5 py-0.5 bg-amber-500 text-slate-950 font-black rounded uppercase">Est.</span>
     </a>
-    <a href="{$basePrefix}/sports/live" class="flex items-center justify-between p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 transition">
+    <a href="https://tools.omniwiremedia.com/" class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 transition">
       <span class="flex items-center gap-2.5 text-sm font-bold">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
-        </span>
-        Live Cricket & Scores
+        <i data-lucide="wrench" class="w-4 h-4 text-emerald-500"></i>
+        Free Browser ToolsHub
+      </span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+    </a>
+    <a href="{$basePrefix}/sports/live" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-slate-200 transition">
+      <span class="flex items-center gap-2.5 text-sm font-semibold">
+        <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+        Cricket Scorecard (Demo)
       </span>
       <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
     </a>
@@ -4043,26 +4050,28 @@ HTML;
         </div>
 
         <div class="footer-col">
-          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Guest Posting & Links</h4>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Tools &amp; Portals</h4>
           <ul class="space-y-2.5 text-xs">
-            <li><a href="{$basePrefix}/write-for-us" class="hover:text-emerald-400 transition text-emerald-400 font-semibold">Write For Us (Editorial Guidelines)</a></li>
-            <li><a href="{$basePrefix}/write-for-us" class="hover:text-emerald-400 transition">Contribution Guidelines</a></li>
-            <li><a href="{$basePrefix}/signup" class="hover:text-emerald-400 transition">Contributor Sign Up</a></li>
-            <li><a href="{$basePrefix}/sitemap.xml" class="hover:text-emerald-400 transition" target="_blank">Dynamic XML Sitemap</a></li>
+            <li><a href="https://tools.omniwiremedia.com/" class="hover:text-emerald-400 transition text-emerald-400 font-semibold">OmniWire ToolsHub (Free Tools)</a></li>
+            <li><a href="{$basePrefix}/mobiles" class="hover:text-emerald-400 transition">Mobile Prices &amp; Est. PTA Tax</a></li>
+            <li><a href="{$basePrefix}/gold-price-in-pakistan-today" class="hover:text-emerald-400 transition">Gold Price in Pakistan</a></li>
+            <li><a href="{$basePrefix}/petrol-price-in-pakistan-today" class="hover:text-emerald-400 transition">Petrol Price in Pakistan</a></li>
+            <li><a href="{$basePrefix}/write-for-us" class="hover:text-emerald-400 transition">Write For Us (Guidelines)</a></li>
+            <li><a href="{$basePrefix}/sitemap.xml" class="hover:text-emerald-400 transition" target="_blank">XML Sitemap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Trust & Ethics</h4>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Trust &amp; Policies</h4>
           <ul class="space-y-2.5 text-xs">
             <li><a href="{$basePrefix}/editorial-policy" class="hover:text-emerald-400 transition text-emerald-400 font-semibold">Editorial &amp; Fact-Checking Policy</a></li>
-            <li><a href="{$basePrefix}/team" class="hover:text-emerald-400 transition">Editorial Masthead &amp; Team</a></li>
-            
-            <li><a href="{$basePrefix}/author/editorial-desk" class="hover:text-emerald-400 transition">Editorial Newsroom Desk</a></li> <li><a href="{$basePrefix}/gold-price-in-pakistan-today" class="hover:text-emerald-400 transition">Gold Price in Pakistan</a></li> <li><a href="{$basePrefix}/petrol-price-in-pakistan-today" class="hover:text-emerald-400 transition">Petrol Price in Pakistan</a></li>
+            <li><a href="{$basePrefix}/corrections" class="hover:text-emerald-400 transition">Corrections Policy</a></li>
+            <li><a href="{$basePrefix}/disclaimer" class="hover:text-emerald-400 transition">Disclaimer</a></li>
+            <li><a href="{$basePrefix}/team" class="hover:text-emerald-400 transition">Editorial Team &amp; Ownership</a></li>
             <li><a href="{$basePrefix}/about-us" class="hover:text-emerald-400 transition">About OmniWire Media</a></li>
-            <li><a href="{$basePrefix}/contact-us" class="hover:text-emerald-400 transition">Contact &amp; Newsroom Desk</a></li>
-            <li><a href="{$basePrefix}/privacy-policy" class="hover:text-emerald-400 transition">Privacy Policy (GDPR/CCPA)</a></li>
-            <li><a href="{$basePrefix}/terms" class="hover:text-emerald-400 transition">Terms of Publication</a></li>
+            <li><a href="{$basePrefix}/contact-us" class="hover:text-emerald-400 transition">Contact Desk</a></li>
+            <li><a href="{$basePrefix}/privacy-policy" class="hover:text-emerald-400 transition">Privacy Policy</a></li>
+            <li><a href="{$basePrefix}/terms-of-service" class="hover:text-emerald-400 transition">Terms of Service</a></li>
           </ul>
         </div>
 
@@ -4364,11 +4373,14 @@ if ($path === '/sitemap.xml') {
     echo "  <url><loc>{$siteUrl}/about-us</loc><priority>0.70</priority></url>\n";
     echo "  <url><loc>{$siteUrl}/contact-us</loc><priority>0.70</priority></url>\n";
     echo "  <url><loc>{$siteUrl}/privacy-policy</loc><priority>0.70</priority></url>\n";
-    echo "  <url><loc>{$siteUrl}/terms</loc><priority>0.70</priority></url>\n";
+    echo "  <url><loc>{$siteUrl}/terms-of-service</loc><priority>0.70</priority></url>\n";
+    echo "  <url><loc>{$siteUrl}/disclaimer</loc><priority>0.65</priority></url>\n";
+    echo "  <url><loc>{$siteUrl}/corrections</loc><priority>0.65</priority></url>\n";
     echo "  <url><loc>{$siteUrl}/editorial-policy</loc><priority>0.70</priority></url>\n";
     echo "  <url><loc>{$siteUrl}/team</loc><priority>0.70</priority></url>\n";
+    echo "  <url><loc>{$siteUrl}/mobiles</loc><priority>0.95</priority></url>\n";
     echo "  <url><loc>{$siteUrl}/gold-price-in-pakistan-today</loc><priority>0.80</priority></url>\n";
-echo " <url><loc>{$siteUrl}/petrol-price-in-pakistan-today</loc><priority>0.80</priority></url>\n";
+    echo "  <url><loc>{$siteUrl}/petrol-price-in-pakistan-today</loc><priority>0.80</priority></url>\n";
     
     $cats = ['ai-tech', 'fintech-crypto', 'enterprise-cyber', 'digital-business', 'health-longevity', 'world-sports'];
     foreach ($cats as $c) {
@@ -4438,7 +4450,9 @@ if ($path === '/admin/save-gsc-credentials' && $_SERVER['REQUEST_METHOD'] === 'P
        ->execute([$saJson]);
     $db->exec("DELETE FROM site_settings WHERE setting_key = 'gsc_cached_metrics_json'");
     if (!empty($saJson)) {
-        @file_put_contents(__DIR__ . '/gsc_service_account.json', $saJson);
+        $saDir = dirname(__DIR__) . '/protected_backups';
+        if (!is_dir($saDir)) { @mkdir($saDir, 0700, true); }
+        @file_put_contents($saDir . '/gsc_service_account.json', $saJson);
     }
     header("Location: {$basePrefix}/admin?tab=analytics&notice=settings_saved");
     exit;
@@ -18644,21 +18658,31 @@ CARD;
 // 1. HOMEPAGE
 if ($path === '/') {
     $cardCols = "id, slug, title, summary, excerpt, category, author, author_avatar, image_url, image_url as featured_image, image_alt, source, reading_time, views, is_breaking, is_published, placement, created_at, updated_at";
-    $stmtHero = $db->query("SELECT {$cardCols} FROM articles WHERE is_published = 1 ORDER BY CASE WHEN placement = 'homepage_hero' THEN 1 ELSE 0 END DESC, is_breaking DESC, id DESC LIMIT 1");
+    // Show genuinely newest published articles first; only label Breaking if within 48 hours
+    $stmtHero = $db->query("SELECT {$cardCols} FROM articles WHERE is_published = 1 ORDER BY CASE WHEN is_breaking = 1 AND datetime(created_at) >= datetime('now', '-2 days') THEN 1 ELSE 0 END DESC, datetime(created_at) DESC, id DESC LIMIT 1");
     $hero = $stmtHero->fetch();
+    $heroAgeHours = $hero ? ((time() - strtotime($hero['created_at'] ?? '1970-01-01')) / 3600) : 9999;
+    $heroIsRecentBreaking = ($hero && intval($hero['is_breaking'] ?? 0) === 1 && $heroAgeHours <= 48);
     
     $heroId = $hero ? $hero['id'] : 0;
-    // Prioritize AI & Tech, Cybersecurity, and Finance & Crypto in Trending
-    $stmtTrending = $db->prepare("SELECT {$cardCols} FROM articles WHERE is_published = 1 AND id != ? ORDER BY CASE WHEN category IN ('ai-tech', 'cybersecurity', 'finance-crypto') THEN 1 ELSE 2 END ASC, id DESC LIMIT 5");
+    // Editor's Picks / Recent Highlights using canonical category slugs ordered by actual publish date
+    $stmtTrending = $db->prepare("SELECT {$cardCols} FROM articles WHERE is_published = 1 AND id != ? ORDER BY datetime(created_at) DESC, CASE WHEN category IN ('ai-tech', 'enterprise-cyber', 'fintech-crypto') THEN 1 ELSE 2 END ASC, id DESC LIMIT 5");
     $stmtTrending->execute([$heroId]);
     $trending = $stmtTrending->fetchAll();
     
     $excludedIds = array_merge([$heroId], array_column($trending, 'id'));
     $placeholders = implode(',', array_fill(0, count($excludedIds), '?'));
     
-    $stmtGrid = $db->prepare("SELECT {$cardCols} FROM articles WHERE is_published = 1 AND id NOT IN ({$placeholders}) ORDER BY CASE WHEN category IN ('ai-tech', 'cybersecurity', 'finance-crypto', 'digital-business', 'sports', 'health-wellness') THEN 1 ELSE 2 END ASC, id DESC LIMIT 12");
+    $stmtGrid = $db->prepare("SELECT {$cardCols} FROM articles WHERE is_published = 1 AND id NOT IN ({$placeholders}) ORDER BY datetime(created_at) DESC, id DESC LIMIT 12");
     $stmtGrid->execute($excludedIds);
     $mainGrid = $stmtGrid->fetchAll();
+    $hasRecent24h = false;
+    foreach ($trending as $trCheck) {
+        if ((time() - strtotime($trCheck['created_at'] ?? '1970-01-01')) <= 86400) {
+            $hasRecent24h = true;
+            break;
+        }
+    }
     
     ob_start();
     ?>
@@ -18687,9 +18711,15 @@ if ($path === '/') {
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
               
               <div class="absolute hero-badge-row top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2 z-10">
+                <?php if ($heroIsRecentBreaking): ?>
                 <span class="bg-red-600 text-white font-extrabold text-[10px] sm:text-[11px] uppercase px-2.5 sm:px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> Breaking Trending Story
+                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> Breaking Story
                 </span>
+                <?php else: ?>
+                <span class="bg-emerald-600 text-white font-extrabold text-[10px] sm:text-[11px] uppercase px-2.5 sm:px-3 py-1 rounded-full shadow-lg">
+                  Featured Guide &bull; <?= date('M j, Y', strtotime($hero['created_at'] ?? 'now')) ?>
+                </span>
+                <?php endif; ?>
                 <span class="bg-slate-900/80 backdrop-blur text-slate-200 text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full border border-slate-700/60">
                   <?= htmlspecialchars($hero['reading_time']) ?>
                 </span>
@@ -18742,9 +18772,9 @@ if ($path === '/') {
           <div>
             <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <h3 class="font-bold text-base uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2 font-serif">
-                <i data-lucide="flame" class="w-5 h-5 text-red-500"></i> Trending Now
+                <i data-lucide="bookmark" class="w-5 h-5 text-emerald-500"></i> <?= $hasRecent24h ? 'Latest &amp; Trending' : 'Editor\'s Picks' ?>
               </h3>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400">Live 24h</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"><?= $hasRecent24h ? 'Updated 24h' : 'Most Recent' ?></span>
             </div>
 
             <div class="divide-y divide-slate-100 dark:divide-slate-800/60 mt-2">
@@ -18832,10 +18862,10 @@ if ($path === '/') {
               </span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Mobile Prices in Pakistan & Live PTA Tax Engine
+              Mobile Prices in Pakistan &amp; Estimated PTA Tax Hub
             </h2>
             <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-              Compare 52+ authentic flagship devices with 360° Three.js 3D hardware models, exact manufacturer colorways, and official FBR customs duty (Passport vs CNIC).
+              Compare 52+ smartphones with 360° Three.js 3D previews and estimated FBR/PTA customs duty slabs (Passport vs CNIC). Always confirm final payable duty via official FBR/DIRBS channels.
             </p>
           </div>
 
@@ -18933,11 +18963,11 @@ if ($path === '/') {
     <div class="mb-16">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-serif tracking-tight">Latest Editorial Intelligence</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Researched, drafted with AI assistance, and reviewed before publishing</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-serif tracking-tight">Latest Published Articles</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ordered by actual publication date &bull; AI-assisted drafts reviewed against cited sources</p>
         </div>
         <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 self-start sm:self-auto">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Global Feed
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i> Newest First
         </span>
       </div>
 
@@ -19074,8 +19104,8 @@ if ($path === '/') {
                 ],
                 "description" => "OmniWire Media is a global digital news network delivering verified reporting, deep-dive analysis, and expert coverage across tech, business, and enterprise innovations.",
                 "publishingCredentials" => "OmniWire Editorial Board",
-                "publishingPrinciples" => "{$siteUrl}/about-us",
-                "correctionsPolicy" => "{$siteUrl}/terms",
+                "publishingPrinciples" => "{$siteUrl}/editorial-policy",
+                "correctionsPolicy" => "{$siteUrl}/corrections",
                 "contactPoint" => [
                     "@type" => "ContactPoint",
                     "contactType" => "editorial",
@@ -19406,7 +19436,7 @@ if (preg_match('#^/article/([a-zA-Z0-9_-]+)$#', $path, $matches)) {
     $articleBodyHtml = str_ireplace('Global Wire', 'OmniWire Media', $articleBodyHtml);
     $articleBodyHtml = str_ireplace('Advertisement • Sponsored Editorial Unit', '', $articleBodyHtml);
     $articleBodyHtml = str_ireplace('Advertisement &bull; Sponsored Editorial Unit', '', $articleBodyHtml);
-    $articleBodyHtml .= '<div class="omni-ad-inart" style="text-align:center;margin:28px auto 8px;max-width:760px"><div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#64748b;margin-bottom:4px">Advertisement</div><script>atOptions = { \'key\' : \'73976233bdd7fb0f01dd9b7bb8a5e81e\', \'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {} };</script><script src="https://bauval.org/22/73976233bdd7fb0f01dd9b7bb8a5e81e"></script><div style="margin-top:22px"><script async="async" data-cfasync="false" src="https://bauval.org/21/1957451b62b5d6d0da353104c2cd45ff"></script><div id="container-1957451b62b5d6d0da353104c2cd45ff"></div></div></div>';
+    // Third-party popunder/banner ad injection removed for AdSense policy compliance (Batch 1, 2026-12-19)
     ?>
     <article class="max-w-4xl mx-auto">
       <?php if (intval($art['is_published'] ?? 1) === 0): ?>
@@ -19891,8 +19921,16 @@ if ($path === '/write-for-us') {
     exit;
 }
 
-// 6. ABOUT, CONTACT, PRIVACY, TERMS
-if (in_array($path, ['/about', '/about-us', '/contact', '/contact-us', '/privacy-policy', '/privacy', '/terms', '/terms-of-service'])) {
+// 6. ABOUT, CONTACT, PRIVACY, TERMS, DISCLAIMER, CORRECTIONS
+if ($path === '/terms') {
+    header("Location: https://omniwiremedia.com/terms-of-service", true, 301);
+    exit;
+}
+if ($path === '/editorial-team') {
+    header("Location: https://omniwiremedia.com/team", true, 301);
+    exit;
+}
+if (in_array($path, ['/about', '/about-us', '/contact', '/contact-us', '/privacy-policy', '/privacy', '/terms-of-service', '/disclaimer', '/corrections'])) {
     ob_start();
     $legalTitle = ucwords(trim($path, '/'));
     if ($path === '/about' || $path === '/about-us') {
@@ -19908,14 +19946,26 @@ if (in_array($path, ['/about', '/about-us', '/contact', '/contact-us', '/privacy
             include $tplFile;
         }
     } elseif ($path === '/privacy-policy' || $path === '/privacy') {
-        $legalTitle = 'Privacy Policy (GDPR & CCPA)';
+        $legalTitle = 'Privacy Policy';
         $tplFile = file_exists(__DIR__ . '/templates/privacy.php') ? (__DIR__ . '/templates/privacy.php') : (dirname(__DIR__) . '/templates/privacy.php');
         if (file_exists($tplFile)) {
             include $tplFile;
         }
-    } elseif ($path === '/terms' || $path === '/terms-of-service') {
+    } elseif ($path === '/terms-of-service') {
         $legalTitle = 'Terms of Publication & Use';
         $tplFile = file_exists(__DIR__ . '/templates/terms.php') ? (__DIR__ . '/templates/terms.php') : (dirname(__DIR__) . '/templates/terms.php');
+        if (file_exists($tplFile)) {
+            include $tplFile;
+        }
+    } elseif ($path === '/disclaimer') {
+        $legalTitle = 'Disclaimer';
+        $tplFile = file_exists(__DIR__ . '/templates/disclaimer.php') ? (__DIR__ . '/templates/disclaimer.php') : (dirname(__DIR__) . '/templates/disclaimer.php');
+        if (file_exists($tplFile)) {
+            include $tplFile;
+        }
+    } elseif ($path === '/corrections') {
+        $legalTitle = 'Corrections Policy';
+        $tplFile = file_exists(__DIR__ . '/templates/corrections.php') ? (__DIR__ . '/templates/corrections.php') : (dirname(__DIR__) . '/templates/corrections.php');
         if (file_exists($tplFile)) {
             include $tplFile;
         }

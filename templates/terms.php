@@ -8,7 +8,7 @@
   <div class="border-b border-slate-800 pb-6">
     <span class="text-xs font-bold uppercase tracking-wider text-emerald-500 block mb-2">Editorial Governance &amp; Legal</span>
     <h1 class="text-3xl sm:text-4xl font-serif font-extrabold text-white">Terms of Publication &amp; Use</h1>
-    <p class="text-xs text-slate-400 mt-2">Last Updated: September 2026</p>
+    <p class="text-xs text-slate-400 mt-2">Last Updated: December 19, 2026</p>
   </div>
 
   <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm prose prose-invert max-w-none text-sm leading-relaxed space-y-6 text-slate-300">
@@ -25,7 +25,7 @@
 
     <section class="space-y-2">
       <h2 class="text-lg sm:text-xl font-serif font-bold text-white">3. Professional Information Disclaimer</h2>
-      <p>The editorial articles published across our verticals—specifically Finance &amp; Cryptocurrency, Cybersecurity, and AI Infrastructure—are made available exclusively for general analytical, research, and informational news purposes. None of the content hosted on omniwiremedia.com constitutes licensed financial, legal, or investment advice. Visitors execute market, software, or commercial actions at their sole personal discretion and liability.</p>
+      <p>The editorial articles published across our verticals—specifically Finance &amp; Cryptocurrency, Cybersecurity, and AI Infrastructure—are made available exclusively for general analytical, research, and informational news purposes. None of the content hosted on omniwiremedia.com constitutes licensed financial, legal, tax, or investment advice. See our full <a href="<?= $basePrefix ?>/disclaimer" class="text-emerald-400 hover:underline">Disclaimer</a> and <a href="<?= $basePrefix ?>/corrections" class="text-emerald-400 hover:underline">Corrections Policy</a>.</p>
     </section>
 
     <section class="space-y-2">

@@ -205,20 +205,21 @@ $canonicalUrl = 'https://omniwiremedia.com/mobile/' . htmlspecialchars($device['
       "@type": "Brand",
       "name": "<?= addslashes($device['brand_name']) ?>"
     },
-    "offers": {
+    "offers": <?php if ((int)$device['price_pkr'] > 0): ?>{
       "@type": "Offer",
       "url": "<?= $canonicalUrl ?>",
       "priceCurrency": "PKR",
-      "price": "<?= $device['price_pkr'] ?>",
-      "priceValidUntil": "2026-12-31",
+      "price": "<?= (int)$device['price_pkr'] ?>",
+      "priceValidUntil": "2027-06-30",
       "availability": "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "<?= max(18, count($comments) + 12) ?>"
-    }
+    }<?php else: ?>{
+      "@type": "Offer",
+      "url": "<?= $canonicalUrl ?>",
+      "priceCurrency": "PKR",
+      "availability": "https://schema.org/PreOrder",
+      "itemCondition": "https://schema.org/NewCondition"
+    }<?php endif; ?>
   }
   </script>
   <script type="application/ld+json">

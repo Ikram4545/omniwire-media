@@ -39,8 +39,9 @@
       <h2 class="text-lg sm:text-xl font-serif font-bold text-white">4. Editorial Leadership &amp; Ownership</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
         <li><strong class="text-white">Entity:</strong> OmniWire Media Group (<a href="https://omniwiremedia.com" class="text-emerald-400 font-semibold hover:opacity-80">omniwiremedia.com</a>)</li>
-        <li><strong class="text-white">Published by:</strong> OmniWire Editorial Desk</li>
-        <li><strong class="text-white">Direct Desk Inquiries:</strong> <!--email_off--><a href="mailto:editorial@omniwiremedia.com" class="text-emerald-400 font-semibold hover:opacity-80">editorial@omniwiremedia.com</a><!--/email_off--> | <a href="https://omniwiremedia.com/contact-us" class="text-emerald-400 font-semibold hover:opacity-80"></a></li>
+        <li><strong class="text-white">Owner &amp; Publisher:</strong> Ikram — OmniWire Media Editorial Team</li>
+        <li><strong class="text-white">Direct Desk Inquiries:</strong> <!--email_off--><a href="mailto:editorial@omniwiremedia.com" class="text-emerald-400 font-semibold hover:opacity-80">editorial@omniwiremedia.com</a><!--/email_off--> | <a href="https://omniwiremedia.com/contact-us" class="text-emerald-400 font-semibold hover:opacity-80">Contact Form</a></li>
+        <li><strong class="text-white">Companion Utilities:</strong> <a href="https://tools.omniwiremedia.com" class="text-emerald-400 font-semibold hover:opacity-80">OmniWire ToolsHub (Free Browser Tools)</a></li>
       </ul>
     </section>
 

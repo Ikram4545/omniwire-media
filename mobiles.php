@@ -67,7 +67,7 @@ function fmtPrice($n) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mobile Prices in Pakistan 2026 | <?= $totalDevices ?>+ Phones, 3D View & PTA Tax — OmniWire Media</title>
-  <meta name="description" content="Explore complete official mobile prices in Pakistan for 2026. Compare <?= $totalDevices ?>+ Samsung, Apple iPhone, Xiaomi, Vivo, Oppo, Infinix, Tecno, Realme phones with 360° 3D models and exact PTA tax on Passport vs CNIC.">
+  <meta name="description" content="Explore mobile prices in Pakistan for 2026. Compare <?= $totalDevices ?>+ Samsung, Apple iPhone, Xiaomi, Vivo, Oppo, Infinix, Tecno, Realme phones with 360° 3D models and estimated PTA tax slabs on Passport vs CNIC.">
   <link rel="canonical" href="https://omniwiremedia.com/mobiles">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -112,10 +112,11 @@ function fmtPrice($n) {
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="/sports/live" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 font-bold">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> Live Scores
+        <a href="https://tools.omniwiremedia.com/" class="text-xs text-emerald-400 hover:text-emerald-300 font-bold hidden sm:inline">Free Tools</a>
+        <a href="/sports/live" class="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold">
+          <span>Cricket (Demo)</span>
         </a>
-        <a href="/gold-price-in-pakistan-today" class="text-xs text-amber-400 hover:text-amber-300 font-bold hidden md:block">Gold Rate</a>
+        <a href="/gold-price-in-pakistan-today" class="text-xs text-slate-300 hover:text-white font-semibold hidden md:block">Gold Rate</a>
       </div>
     </div>
   </header>

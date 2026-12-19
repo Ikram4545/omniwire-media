@@ -36,6 +36,8 @@
     # Static Pages
     RewriteRule ^about$ https://omniwiremedia.com/about-us [L,R=301]
     RewriteRule ^contact$ https://omniwiremedia.com/contact-us [L,R=301]
+    RewriteRule ^terms$ https://omniwiremedia.com/terms-of-service [L,R=301]
+    RewriteRule ^editorial-team$ https://omniwiremedia.com/team [L,R=301]
 
     # Authors
     RewriteRule ^author/ikram-rajput$ https://omniwiremedia.com/author/editorial-desk [L,R=301]
@@ -114,8 +116,8 @@
 # SECURITY DIRECTIVES
 # ==============================================================================
 
-# Block direct browser access to SQLite database files, logs, and backups (including timestamped .bak_*)
-<FilesMatch "(\.(db|sqlite|sqlite3|log|bak)($|_)|bak_)">
+# Block direct browser access to SQLite database files, logs, backups (.bak, .bak-*, .bak_*, .broken*), archives, and internal docs
+<FilesMatch "(\.(db|sqlite|sqlite3|log|sql|zip|tar|gz|bak|broken|orig|save|swp|env|ini|yml|yaml)($|[-_.])|bak_|meta\.txt$|\.md$)">
     Require all denied
 </FilesMatch>
 
@@ -127,14 +129,23 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
-# Protect maintenance, diagnostic, and automation scripts
-<FilesMatch "^(check_|chk_|test_|inspect_|probe_|_probe_pt|debug_cron|compare_counts|lint_check|read_err|get_log|fix_wal|migrate_|verify_|MASTER_PROMPT|CHANGELOG)">
+# Protect maintenance, diagnostic, migration, zip, and automation scripts
+<FilesMatch "^(check_|chk_|test_|inspect_|probe_|_probe_pt|debug_cron|compare_counts|lint_check|read_err|get_log|fix_wal|migrate_|verify_|audit_all|sync_|purge_|clear_cache|ap_|b1read|pet29read|pet30|petrol-price-(backup|2026-)|sports_inspect|sports_test|pub183junk|zz_probe|make_zip|pack_core|unzip_hd|omni-control|MASTER_PROMPT|CHANGELOG|REPORT-|NEW-)">
     Require all denied
 </FilesMatch>
 
-<FilesMatch "^(run_publish|run_refresh|run_expand|run_actual_refresh|pre_deploy_backup|generate_articles)\.php$">
+<FilesMatch "^(run_publish|run_refresh|run_expand|run_actual_refresh|run_enrich_articles|run_ingest|run_master_migration|run_debug|pre_deploy_backup|generate_articles)\.php$">
     Require all denied
 </FilesMatch>
+
+# Baseline HTTP Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
 
 # ==============================================================================
 # PERFORMANCE OPTIMIZATIONS (Compression & Static Caching)
@@ -169,6 +180,7 @@ Options -Indexes
 </IfModule>
 
 # php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
 <IfModule mime_module>
   AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
 </IfModule>
